@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Professional Portfolio – Turmukhanbet</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #0d6efd;
+      --secondary: #6c757d;
+      --light: #f8f9fa;
+      --dark: #212529;
+      --success: #198754;
+      --warning: #ffc107;
+      --accent: #ff6b6b;
+      --gradient-start: #4b6cb7;
+      --gradient-end: #182848;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      margin: 0;
+      background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+      color: #222;
+      scroll-behavior: smooth;
+    }
+    
+    header {
+      background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+      color: white;
+      padding: 5rem 1rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+      margin-bottom: 2rem;
+    }
+    
+    header::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+      transform: rotate(30deg);
+    }
+    
+    .header-content {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    
+    header h1 {
+      margin: 0;
+      font-size: 3rem;
+      margin-bottom: 0.8rem;
+      text-shadow: 0 3px 6px rgba(0,0,0,0.2);
+      letter-spacing: 1px;
+    }
+    
+    header p {
+      margin: 0.8rem 0;
+      font-size: 1.4rem;
+      font-weight: 300;
+      opacity: 0.9;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    
+    .profile-photo {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      border: 6px solid rgba(255,255,255,0.3);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+      margin: 2rem auto;
+      overflow: hidden;
+      position: relative;
+      z-index: 2;
+      transition: all 0.4s ease;
+      background: #eee;
+    }
+    
+    .profile-photo:hover {
+      transform: scale(1.08) rotate(5deg);
+      box-shadow: 0 12px 35px rgba(0,0,0,0.3);
+    }
+    
+    .profile-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    
+    .profile-photo:hover img {
+      transform: scale(1.1);
+    }
+    
+    .contact-info {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 2rem;
+      margin-top: 2rem;
+      position: relative;
+      z-index: 2;
+    }
+    
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-size: 1.1rem;
+      transition: all 0.3s ease;
+      background: rgba(255,255,255,0.15);
+      padding: 0.8rem 1.5rem;
+      border-radius: 50px;
+      backdrop-filter: blur(10px);
+    }
+    
+    .contact-item:hover {
+      transform: translateY(-5px);
+      background: rgba(255,255,255,0.25);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    nav {
+      background: white;
+      padding: 1.5rem;
+      text-align: center;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      margin-bottom: 3rem;
+      border-radius: 15px;
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    
+    nav a {
+      margin: 0 15px;
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 0.8rem 1.5rem;
+      border-radius: 30px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      display: inline-block;
+      min-width: 140px;
+    }
+    
+    nav a::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      transition: 0.5s;
+    }
+    
+    nav a:hover::before {
+      left: 100%;
+    }
+    
+    nav a:hover {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 8px 20px rgba(13, 110, 253, 0.4);
+      transform: translateY(-3px);
+    }
+    
+    section {
+      max-width: 1200px;
+      margin: 4rem auto;
+      padding: 0 1.5rem;
+    }
+    
+    section h2 {
+      color: var(--primary);
+      margin-bottom: 2.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 4px solid var(--primary);
+      display: inline-block;
+      font-size: 2.5rem;
+      position: relative;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    section h2::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+    
+    .section-content {
+      background: white;
+      padding: 3rem;
+      border-radius: 15px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .section-content:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+    }
+    
+    .section-content::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 5px;
+      height: 100%;
+      background: linear-gradient(to bottom, var(--primary), var(--accent));
+    }
+    
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2.5rem;
+      margin-top: 2rem;
+    }
+    
+    .skill-category {
+      background: var(--light);
+      padding: 2.5rem;
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .skill-category:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    }
+    
+    .skill-category h3 {
+      color: var(--primary);
+      margin-bottom: 1.8rem;
+      font-size: 1.6rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      position: relative;
+    }
+    
+    .skill-category h3 i {
+      color: var(--accent);
+      font-size: 1.8rem;
+    }
+    
+    .skill-bar {
+      background: #eee;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 1.8rem;
+      height: 35px;
+      position: relative;
+      box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+      transition: all 0.5s ease;
+    }
+    
+    .skill-fill {
+      background: linear-gradient(90deg, var(--primary), var(--gradient-end));
+      color: white;
+      padding: 0.6rem;
+      text-align: right;
+      font-size: 1rem;
+      font-weight: 600;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      transition: width 1.5s cubic-bezier(0.22, 0.61, 0.36, 1);
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+      border-radius: 12px;
+    }
+    
+    .experience-item {
+      margin-bottom: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid #eee;
+      position: relative;
+      transition: all 0.3s ease;
+    }
+    
+    .experience-item:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+    
+    .experience-item:hover {
+      transform: translateX(10px);
+    }
+    
+    .experience-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 1.2rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    
+    .experience-title {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 1.6rem;
+      margin-right: 1rem;
+    }
+    
+    .experience-date {
+      color: var(--secondary);
+      font-style: italic;
+      background: var(--light);
+      padding: 0.4rem 1.2rem;
+      border-radius: 25px;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    
+    .experience-company {
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+      font-size: 1.2rem;
+      display: inline-block;
+    }
+    
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2.5rem;
+    }
+    
+    .project-card {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      transition: all 0.4s ease;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      border: 1px solid rgba(0,0,0,0.05);
+    }
+    
+    .project-card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.18);
+    }
+    
+    .project-content {
+      padding: 2.5rem;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .project-content h3 {
+      color: var(--primary);
+      margin-bottom: 1.2rem;
+      font-size: 1.6rem;
+    }
+    
+    .project-content p {
+      margin-bottom: 1.8rem;
+      flex-grow: 1;
+      line-height: 1.7;
+    }
+    
+    .project-tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: auto;
+    }
+    
+    .tech-tag {
+      background: var(--light);
+      color: var(--primary);
+      padding: 0.5rem 1.2rem;
+      border-radius: 25px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+    
+    .tech-tag:hover {
+      background: var(--primary);
+      color: white;
+      transform: translateY(-3px);
+    }
+    
+    .future-plans {
+      list-style-type: none;
+      counter-reset: plan-counter;
+      margin-top: 1.5rem;
+    }
+    
+    .future-plans li {
+      padding: 1.8rem 0;
+      border-bottom: 1px solid #eee;
+      position: relative;
+      padding-left: 4rem;
+      font-size: 1.15rem;
+      line-height: 1.7;
+      transition: all 0.3s ease;
+    }
+    
+    .future-plans li:hover {
+      padding-left: 4.5rem;
+      color: var(--primary);
+    }
+    
+    .future-plans li:before {
+      counter-increment: plan-counter;
+      content: counter(plan-counter);
+      color: white;
+      background: var(--accent);
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: absolute;
+      left: 0;
+      top: 1.8rem;
+      font-weight: bold;
+      box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+      transition: all 0.3s ease;
+    }
+    
+    .future-plans li:last-child {
+      border-bottom: none;
+    }
+    
+    footer {
+      text-align: center;
+      padding: 3rem 2rem;
+      background: linear-gradient(135deg, var(--dark), #1a1a2e);
+      color: white;
+      margin-top: 4rem;
+      border-radius: 15px;
+      box-shadow: 0 -10px 30px rgba(0,0,0,0.15);
+    }
+    
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 2.5rem;
+      margin: 2.5rem 0;
+    }
+    
+    .social-links a {
+      color: white;
+      font-size: 2.2rem;
+      transition: all 0.3s ease;
+      width: 70px;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.1);
+      transition: all 0.3s ease, transform 0.3s ease;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    .social-links a:hover {
+      transform: translateY(-8px) scale(1.1);
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 10px 25px rgba(13, 110, 253, 0.4);
+    }
+    
+    .copyright {
+      margin-top: 2rem;
+      opacity: 0.8;
+      font-size: 1rem;
+      letter-spacing: 0.5px;
+    }
+    
+    .highlight {
+      color: var(--accent);
+      font-weight: 600;
+      position: relative;
+    }
+    
+    .highlight::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: var(--accent);
+      border-radius: 2px;
+      opacity: 0.7;
+    }
+    
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 2.4rem;
+      }
+      
+      header p {
+        font-size: 1.2rem;
+      }
+      
+      .profile-photo {
+        width: 160px;
+        height: 160px;
+      }
+      
+      nav a {
+        margin: 0.5rem;
+        padding: 0.6rem 1rem;
+        font-size: 0.9rem;
+        min-width: 120px;
+      }
+      
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .contact-info {
+        flex-direction: column;
+        align-items: center;
+        gap: 1.2rem;
+      }
+      
+      .experience-header {
+        flex-direction: column;
+        gap: 0.8rem;
+      }
+      
+      section h2 {
+        font-size: 2rem;
+        margin-bottom: 2rem;
+      }
+      
+      .section-content {
+        padding: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="header-content">
+    <h1>Professional Portfolio</h1>
+    <p>I am Turmukhanbet, a student of Applied and Computational Mathematics at KAZNU</p>
+    
+    <div class="profile-photo">
+  <img src="https://i.ibb.co.com/vxq3Mg1T/Whats-App-Image-2025-09-22-at-16-22-33.jpg" 
+       alt="Turmukhanbet Abaiuly">
+    </div>
+
+    
+    <div class="contact-info">
+      <div class="contact-item">
+        <i class="fas fa-map-marker-alt"></i>
+        <span>Almaty, Kazakhstan</span>
+      </div>
+      <div class="contact-item">
+        <i class="fas fa-envelope"></i>
+        <span>abayuly.t@gmail.com</span>
+      </div>
+      <div class="contact-item">
+        <i class="fas fa-phone"></i>
+        <span>+7 747 549 7916</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <a href="#about"><i class="fas fa-user"></i> About</a>
+  <a href="#specialty"><i class="fas fa-graduation-cap"></i> Specialty</a>
+  <a href="#skills"><i class="fas fa-tools"></i> Skills</a>
+  <a href="#experience"><i class="fas fa-briefcase"></i> Experience</a>
+  <a href="#projects"><i class="fas fa-project-diagram"></i> Projects</a>
+  <a href="#future"><i class="fas fa-road"></i> Future Plans</a>
+  <a href="#contact"><i class="fas fa-envelope"></i> Contact</a>
+</nav>
+
+<section id="about">
+  <div class="section-content">
+    <h2>About Me</h2>
+    <p>
+      I chose <span class="highlight">Applied and Computational Mathematics</span> because it combines theoretical mathematics with real-world problem solving. 
+      My mission is to apply advanced mathematical models, algorithms, and computational tools to solve practical problems in science, technology, and industry.
+    </p>
+    <p>
+      With a strong foundation in both mathematics and computer science, I aim to bridge the gap between abstract mathematical concepts and their practical applications in solving complex real-world challenges.
+    </p>
+    <p>
+      My passion lies in <span class="highlight">mathematical modeling</span>, <span class="highlight">data analysis</span>, and <span class="highlight">numerical simulations</span> that can drive innovation and solve real-world problems.
+    </p>
+  </div>
+</section>
+
+<section id="specialty">
+  <div class="section-content">
+    <h2>Specialty Overview</h2>
+    <p>
+      Applied and Computational Mathematics focuses on using mathematical theories, numerical methods, and simulations 
+      to analyze and solve complex problems. This specialty lies at the intersection of <span class="highlight">mathematics, computer science, and engineering</span>, 
+      preparing specialists to work in data analysis, optimization, modeling, and machine learning.
+    </p>
+    <p>
+      The field emphasizes the development and implementation of mathematical models to understand and predict real-world phenomena, 
+      making it essential in areas such as engineering, finance, biology, and artificial intelligence.
+    </p>
+    <p>
+      My specialization allows me to work at the <span class="highlight">interface of pure mathematics and practical applications</span>, 
+      creating solutions that bridge theoretical understanding with real-world impact.
+    </p>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-content">
+    <h2>Technical & Soft Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-category">
+        <h3><i class="fas fa-code"></i> Technical Skills</h3>
+        <div class="skill-bar">
+          <div class="skill-fill" style="width:85%;">Python / R / MATLAB – 85%</div>
+        </div>
+        <div class="skill-bar">
+          <div class="skill-fill" style="width:80%;">Numerical Methods & Simulation – 80%</div>
+        </div>
+        <div class="skill-bar">
+          <div class="skill-fill" style="width:75%;">Machine Learning Basics – 75%</div>
+        </div>
+        <div class="skill-bar">
+          <div class="skill-fill" style="width:70%;">Data Visualization – 70%</div>
+        </div>
+        <div class="skill-bar">
+          <div class="skill-fill" style="width:65%;">Statistical Analysis – 65%</div>
+        </div>
+      </div>
+      <div class="skill-category">
+        <h3><i class="fas fa-users"></i> Soft Skills</h3>
+        <div class="skill-bar">
+          <div class="skill-fill" style="width:90%;">Teamwork – 90%</div>
+        </div>
+        <div class="skill-bar">
+          <div class="skill-fill" style="width:95%;">Communication – 95%</div>
+        </div>
+        <div class="skill-bar">
+          <div class="skill-fill" style="width:90%;">Critical Thinking – 90%</div>
+        </div>
+        <div class="skill-bar">
+          <div class="skill-fill" style="width:85%;">Time Management – 85%</div>
+        </div>
+        <div class="skill-bar">
+          <div class="skill-fill" style="width:80%;">Problem Solving – 80%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="section-content">
+    <h2>Professional Experience</h2>
+    <div class="experience-item">
+      <div class="experience-header">
+        <div>
+          <span class="experience-title">Lecturer in Information Systems</span>
+          <div class="experience-company">Central Asian Technical and Economic College – Almaty, Kazakhstan</div>
+        </div>
+        <span class="experience-date">Present</span>
+      </div>
+      <p>
+        Teaching courses in Information Systems for college students.
+      </p>
+      <ul>
+        <li>Designing and delivering lectures, lab sessions, and practical assignments</li>
+        <li>Guiding students in programming, databases, and IT system management</li>
+        <li>Contributing to the development of the curriculum and educational materials</li>
+      </ul>
+    </div>
+    <div class="experience-item">
+      <div class="experience-header">
+        <div>
+          <span class="experience-title">Vocational Training Instructor (Economics & IT Faculty)</span>
+          <div class="experience-company">West Kazakhstan Agrarian Technical University – Uralsk</div>
+        </div>
+        <span class="experience-date">2024 – 2024</span>
+      </div>
+      <p>
+        Conducted practical and theoretical training sessions for students in Economics and IT.
+      </p>
+      <ul>
+        <li>Developed and delivered educational materials, lab assignments, and workshops</li>
+        <li>Supervised students' professional practice and provided academic guidance</li>
+      </ul>
+    </div>
+    <div class="experience-item">
+      <div class="experience-header">
+        <div>
+          <span class="experience-title">System Administrator</span>
+          <div class="experience-company">West Kazakhstan Industrial College – Uralsk</div>
+        </div>
+        <span class="experience-date">2023 – 2024</span>
+      </div>
+      <p>
+        Administered and maintained computer systems, local networks, and servers.
+      </p>
+      <ul>
+        <li>Provided IT support to staff and students, troubleshooting hardware and software issues</li>
+        <li>Installed and configured operating systems, applications, and security tools</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-content">
+    <h2>Selected Projects</h2>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-content">
+          <h3>Simulation of Differential Equations</h3>
+          <p>Developed numerical simulations for physical processes using Python and MATLAB. 
+            Implemented finite difference methods to solve complex boundary value problems.</p>
+          <div class="project-tech">
+            <span class="tech-tag">Python</span>
+            <span class="tech-tag">MATLAB</span>
+            <span class="tech-tag">NumPy</span>
+          </div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-content">
+          <h3>Data-Driven Modeling</h3>
+          <p>Created machine learning models for predictive analytics. 
+            Applied regression techniques and neural networks to forecast trends in financial data.</p>
+          <div class="project-tech">
+            <span class="tech-tag">Python</span>
+            <span class="tech-tag">Scikit-learn</span>
+            <span class="tech-tag">Pandas</span>
+          </div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-content">
+          <h3>Optimization Problems</h3>
+          <p>Solved real-world optimization problems using mathematical programming techniques. 
+            Implemented algorithms for resource allocation and scheduling problems.</p>
+          <div class="project-tech">
+            <span class="tech-tag">Python</span>
+            <span class="tech-tag">Gurobi</span>
+            <span class="tech-tag">SciPy</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="future">
+  <div class="section-content">
+    <h2>Future Plans</h2>
+    <ol class="future-plans">
+      <li>Defend a master's thesis in Applied and Computational Mathematics with focus on machine learning applications</li>
+      <li>Work as a data analyst/researcher applying advanced mathematical models to solve real-world problems</li>
+      <li>Contribute to scientific and technological development in Kazakhstan through research and innovation</li>
+      <li>Gain expertise in advanced machine learning and numerical simulation techniques</li>
+      <li>Build a career combining research, teaching, and real-world applications in computational mathematics</li>
+      <li>Participate in international research collaborations and academic conferences</li>
+    </ol>
+  </div>
+</section>
+<section id="jobs">
+  <div class="section-content">
+    <h2>Job Opportunities</h2>
+    <p>Here are some job vacancies that match my skills and interests:</p>
+    
+    <div class="experience-item">
+      <div class="experience-header">
+        <div>
+          <span class="experience-title">Data Analyst</span>
+          <div class="experience-company">Tech Solutions Inc. – Almaty, Kazakhstan</div>
+        </div>
+        <span class="experience-date">Remote</span>
+      </div>
+      <p><strong>Requirements:</strong></p>
+      <ul>
+        <li>Bachelor's degree in Mathematics, Statistics, or related field</li>
+        <li>Proficiency in Python/R/MATLAB for data analysis</li>
+        <li>Experience with statistical modeling and data visualization</li>
+        <li>Strong analytical and problem-solving skills</li>
+      </ul>
+      <p><strong>How I Meet Requirements:</strong></p>
+      <ul>
+        <li>Applied and Computational Mathematics major with strong analytical foundation</li>
+        <li>85% proficiency in Python/R/MATLAB (skills section)</li>
+        <li>Experience with statistical analysis and data visualization (projects section)</li>
+        <li>Strong problem-solving skills demonstrated in academic projects</li>
+      </ul>
+    </div>
+    
+    <div class="experience-item">
+      <div class="experience-header">
+        <div>
+          <span class="experience-title">Mathematical Modeling Specialist</span>
+          <div class="experience-company">Kazakhstan Research Institute – Nur-Sultan</div>
+        </div>
+        <span class="experience-date">On-site</span>
+      </div>
+      <p><strong>Requirements:</strong></p>
+      <ul>
+        <li>Advanced knowledge of numerical methods and simulation techniques</li>
+        <li>Experience with optimization problems and mathematical programming</li>
+        <li>Ability to develop mathematical models for real-world applications</li>
+        <li>Research experience preferred</li>
+      </ul>
+      <p><strong>How I Meet Requirements:</strong></p>
+      <ul>
+        <li>80% proficiency in numerical methods and simulation (skills section)</li>
+        <li>Experience solving optimization problems in academic projects</li>
+        <li>Developed mathematical models for differential equations (projects section)</li>
+        <li>Research-focused academic background in applied mathematics</li>
+      </ul>
+    </div>
+    
+    <div class="experience-item">
+      <div class="experience-header">
+        <div>
+          <span class="experience-title">Computational Mathematics Researcher</span>
+          <div class="experience-company">National University – Almaty</div>
+        </div>
+        <span class="experience-date">Hybrid</span>
+      </div>
+      <p><strong>Requirements:</strong></p>
+      <ul>
+        <li>Master's degree in Applied Mathematics or related field</li>
+        <li>Experience with machine learning algorithms</li>
+        <li>Strong programming skills in Python and MATLAB</li>
+        <li>Publication experience in mathematical research</li>
+      </ul>
+      <p><strong>How I Meet Requirements:</strong></p>
+      <ul>
+        <li>Currently pursuing Master's in Applied and Computational Mathematics</li>
+        <li>75% proficiency in machine learning basics (skills section)</li>
+        <li>Strong programming skills in Python and MATLAB (skills section)</li>
+        <li>Research experience through academic projects and teaching</li>
+      </ul>
+    </div>
+    
+    <div class="experience-item">
+      <div class="experience-header">
+        <div>
+          <span class="experience-title">Machine Learning Engineer</span>
+          <div class="experience-company">AI Innovations Ltd. – Almaty</div>
+        </div>
+        <span class="experience-date">Remote</span>
+      </div>
+      <p><strong>Requirements:</strong></p>
+      <ul>
+        <li>Strong foundation in mathematics and statistics</li>
+        <li>Experience with machine learning frameworks</li>
+        <li>Knowledge of data preprocessing and feature engineering</li>
+        <li>Experience with data visualization tools</li>
+      </ul>
+      <p><strong>How I Meet Requirements:</strong></p>
+      <ul>
+        <li>Strong mathematical foundation in applied mathematics</li>
+        <li>75% proficiency in machine learning basics (skills section)</li>
+        <li>Experience with data preprocessing and visualization (projects section)</li>
+        <li>Knowledge of data visualization tools (skills section)</li>
+      </ul>
+    </div>
+    
+    <div class="experience-item">
+      <div class="experience-header">
+        <div>
+          <span class="experience-title">Research Assistant</span>
+          <div class="experience-company">KAZNU – Almaty</div>
+        </div>
+        <span class="experience-date">On-site</span>
+      </div>
+      <p><strong>Requirements:</strong></p>
+      <ul>
+        <li>Strong academic background in mathematics</li>
+        <li>Research experience in computational mathematics</li>
+        <li>Excellent communication and teamwork skills</li>
+        <li>Ability to work independently and collaboratively</li>
+      </ul>
+      <p><strong>How I Meet Requirements:</strong></p>
+      <ul>
+        <li>Strong academic background in applied and computational mathematics</li>
+        <li>Research experience through academic projects and teaching</li>
+        <li>95% proficiency in communication skills (skills section)</li>
+        <li>Experience working in teams as a teaching assistant</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-content">
+    <h2>Contact Information</h2>
+    <p>I'm open to internships, research opportunities, and entry-level positions in data analysis, mathematical modeling, and computational mathematics.</p>
+    <div class="contact-info">
+      <div class="contact-item">
+        <i class="fas fa-envelope"></i>
+        <span>abayuly.t@gmail.com</span>
+      </div>
+      <div class="contact-item">
+        <i class="fas fa-phone"></i>
+        <span>+7 747 549 7916</span>
+      </div>
+      <div class="contact-item">
+        <i class="fas fa-map-marker-alt"></i>
+        <span>Almaty, Kazakhstan</span>
+      </div>
+    </div>
+    <div class="social-links">
+      <a href="#"><i class="fab fa-linkedin-in"></i></a>
+      <a href="#"><i class="fab fa-github"></i></a>
+      <a href="#"><i class="fab fa-twitter"></i></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Turmukhanbet Abayuly. All rights reserved.</p>
+  <div class="social-links">
+    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+    <a href="#"><i class="fab fa-github"></i></a>
+    <a href="#"><i class="fab fa-twitter"></i></a>
+  </div>
+  <div class="copyright">
+    Designed with ❤️ for excellence
+  </div>
+</footer>
+
+<script>
+  // Smooth scrolling for navigation links
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      e.preventDefault();
+      document.querySelector(this.getAttribute('href')).scrollIntoView({
+        behavior: 'smooth'
+      });
+    });
+  });
+
+  // Animate skill bars when they come into view
+  const skillBars = document.querySelectorAll('.skill-fill');
+  
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.width = entry.target.style.width;
+      }
+    });
+  }, { threshold: 0.5 });
+  
+  skillBars.forEach(bar => {
+    observer.observe(bar);
+  });
+</script>
+</body>
+</html>
